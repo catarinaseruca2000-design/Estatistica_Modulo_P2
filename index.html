@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estatística – Matemática (Ensino Profissional)</title>
+<style>
+  :root{
+    --bg:#f7f8fb; --card:#ffffff; --ink:#1e2430; --muted:#5b6578; --line:#d9dee8;
+    --blue:#2563eb; --orange:#ea6a12; --green:#16803c; --red:#c62828; --soft:#eaf0ff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#12151c; --card:#1b202b; --ink:#e8ecf4; --muted:#9aa5ba; --line:#2f3646;
+      --blue:#6ea0ff; --orange:#ff9a52; --green:#4cc27a; --red:#ff7b7b; --soft:#1f2a45; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  header{padding:28px 16px 12px;text-align:center}
+  header h1{margin:0 0 6px;font-size:1.9rem}
+  header p{margin:0;color:var(--muted)}
+  nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:10px 12px;z-index:5}
+  nav a{color:var(--ink);text-decoration:none;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:.9rem}
+  nav a:hover{border-color:var(--blue);color:var(--blue)}
+  main{max-width:900px;margin:0 auto;padding:12px 16px 48px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0;scroll-margin-top:60px}
+  h2{margin-top:0;font-size:1.35rem}
+  .key{background:var(--soft);border-left:4px solid var(--blue);padding:10px 14px;border-radius:8px;margin:12px 0}
+  svg{width:100%;height:auto;display:block}
+  .controls{display:grid;gap:10px;margin:10px 0}
+  .controls label,.row label{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600}
+  .controls input[type=range]{flex:1;min-width:160px}
+  .val{min-width:3.2em;text-align:right;font-variant-numeric:tabular-nums;color:var(--blue)}
+  table{border-collapse:collapse;width:100%;font-size:.93rem;margin-top:8px}
+  th,td{border:1px solid var(--line);padding:5px 8px;text-align:center}
+  th{background:var(--soft)}
+  tfoot td{font-weight:700;background:var(--soft)}
+  .tablewrap{overflow-x:auto}
+  .ok{color:var(--green);font-weight:700}
+  .no{color:var(--red);font-weight:700}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
+  .card h3{margin:0 0 4px;font-size:1.02rem;color:var(--blue)}
+  .m{border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--bg);text-align:center}
+  .m b{display:block;font-size:1.25rem;color:var(--blue);font-variant-numeric:tabular-nums}
+  .m span{font-size:.85rem;color:var(--muted)}
+  button{font:inherit;padding:8px 16px;border-radius:10px;border:1px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer}
+  button.secondary{background:transparent;color:var(--blue)}
+  input[type=text],select,textarea{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+  textarea{width:100%;resize:vertical}
+  input[type=text]{width:130px}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+  details{margin:6px 0;border:1px solid var(--line);border-radius:10px;padding:6px 12px;background:var(--bg)}
+  summary{cursor:pointer;font-weight:600}
+  .small{color:var(--muted);font-size:.9rem}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 16px 30px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Estatística</h1>
+  <p>Matemática · Ensino Profissional (10.º ano) · explora, experimenta e treina</p>
+</header>
+<nav>
+  <a href="#conceitos">1. Conceitos</a>
+  <a href="#dados">2. Dados e frequências</a>
+  <a href="#medidas">3. Medidas</a>
+  <a href="#outlier">4. Média vs mediana</a>
+  <a href="#dispersao">5. Dispersão</a>
+  <a href="#correlacao">6. Correlação</a>
+  <a href="#treino">7. Treino</a>
+</nav>
+<main>
+
+<section id="conceitos">
+  <h2>1. Conceitos básicos</h2>
+  <div class="cards">
+    <div class="card"><h3>População</h3>Conjunto de todos os elementos a que o estudo se refere (ex.: todos os alunos da escola).</div>
+    <div class="card"><h3>Amostra</h3>Parte da população que é realmente observada (ex.: 40 alunos escolhidos ao acaso).</div>
+    <div class="card"><h3>Unidade estatística</h3>Cada elemento da população (ex.: um aluno).</div>
+    <div class="card"><h3>Variável estatística</h3>Característica que se observa em cada unidade (ex.: altura, curso, nº de irmãos).</div>
+  </div>
+  <div class="key">
+    <b>Censo</b>: estuda-se toda a população. <b>Sondagem</b>: estuda-se apenas uma amostra, que deve ser <b>representativa</b> da população.
+  </div>
+  <p><b>Tipos de variável:</b></p>
+  <ul>
+    <li><b>Qualitativa</b>: o resultado não é um número (cor dos olhos, curso, nacionalidade).</li>
+    <li><b>Quantitativa discreta</b>: resulta de uma <u>contagem</u>; só toma valores isolados (nº de irmãos, nº de golos).</li>
+    <li><b>Quantitativa contínua</b>: resulta de uma <u>medição</u>; pode tomar qualquer valor num intervalo (altura, tempo, massa).</li>
+  </ul>
+  <p><b>Testa-te:</b> que tipo de variável é esta?</p>
+  <p id="cq" style="font-size:1.05rem;font-weight:600"></p>
+  <div class="row">
+    <button class="secondary" data-t="q">Qualitativa</button>
+    <button class="secondary" data-t="d">Quantitativa discreta</button>
+    <button class="secondary" data-t="c">Quantitativa contínua</button>
+    <button id="cnext">Outra</button>
+    <span class="small" id="cscore"></span>
+  </div>
+  <div id="cfb"></div>
+</section>
+
+<section id="dados">
+  <h2>2. Os dados e a tabela de frequências</h2>
+  <p>Escolhe um conjunto de dados ou escreve os teus (números separados por espaços; usa vírgula nos decimais). <b>Estes dados são usados também na secção 3.</b></p>
+  <div class="row">
+    <label>Exemplo:
+      <select id="preset">
+        <option value="0">Notas de Matemática (20 alunos)</option>
+        <option value="1">Nº de irmãos (25 alunos)</option>
+        <option value="2">Alturas em cm (24 alunos)</option>
+        <option value="3">Dados meus</option>
+      </select>
+    </label>
+    <span class="small" id="ncount"></span>
+  </div>
+  <textarea id="data" rows="3" aria-label="Dados"></textarea>
+  <div class="row">
+    <label>Representação:
+      <select id="rep">
+        <option value="v">Valores isolados</option>
+        <option value="c">Classes (histograma)</option>
+      </select>
+    </label>
+    <label id="hwrap">Amplitude da classe: <input id="h" type="range" min="1" max="20" step="1" value="5"><span class="val" id="hv"></span></label>
+  </div>
+  <svg id="freqsvg" viewBox="0 0 720 270" role="img" aria-label="Gráfico de frequências"></svg>
+  <div class="tablewrap"><table id="freqtab"></table></div>
+  <div class="key">
+    <b>fᵢ</b> = frequência absoluta (quantas vezes aparece) · <b>frᵢ</b> = fᵢ ÷ n (frequência relativa; ×100 dá a percentagem) · <b>Fᵢ</b> = frequência absoluta acumulada (soma das fᵢ até esse valor).
+  </div>
+</section>
+
+<section id="medidas">
+  <h2>3. Medidas estatísticas</h2>
+  <p>Calculadas para os dados da secção 2. Abre cada caixa para ver <b>como se calcula</b>.</p>
+  <div id="mcards" class="cards" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))"></div>
+  <svg id="boxsvg" viewBox="0 0 720 270" role="img" aria-label="Diagrama de extremos e quartis e pontos" style="margin-top:12px"></svg>
+  <p class="small" style="margin-top:0">Linha tracejada = média. Caixa = de Q1 a Q3 (linha dentro = mediana). Bigodes = mínimo e máximo.</p>
+  <div id="msteps"></div>
+  <div class="key">
+    <b>Na calculadora:</b> abre o menu de Estatística, introduz os dados numa lista e escolhe cálculo de <b>1 variável</b> (1-Var). Aparecem x̄ (média), Sx (desvio-padrão amostral), σx (desvio-padrão da população), Q1, Med, Q3, mín. e máx.
+    Os quartis aqui são a mediana da metade inferior e da metade superior dos dados ordenados (quando n é ímpar, a mediana fica de fora).
+  </div>
+</section>
+
+<section id="outlier">
+  <h2>4. Média ou mediana?</h2>
+  <p>Dez alunos têm idades entre 12 e 18 anos. Vai <b>acrescentar mais uma pessoa</b> e arrasta o valor dela: o que acontece à média e à mediana?</p>
+  <div class="controls">
+    <label>Valor acrescentado: <input id="ov" type="range" min="10" max="80" step="1" value="16"><span class="val" id="ovv"></span></label>
+  </div>
+  <svg id="outsvg" viewBox="0 0 720 300" role="img" aria-label="Efeito de um valor extremo"></svg>
+  <p class="small" style="margin-top:0"><span style="color:var(--orange)">▬ média</span> · <span style="color:var(--blue)">▬ mediana</span></p>
+  <div class="tablewrap"><table id="outtab"></table></div>
+  <p id="outtxt" style="margin-bottom:0"></p>
+</section>
+
+<section id="dispersao">
+  <h2>5. Dispersão: dois grupos com a mesma média</h2>
+  <p>As médias podem ser iguais e os grupos serem muito diferentes. O <b>desvio-padrão (s)</b> mede o quanto os valores se afastam da média. Mexe no controlo e vê o grupo B a espalhar-se.</p>
+  <div class="controls">
+    <label>Dispersão do grupo B: <input id="sp" type="range" min="0" max="2" step="0.1" value="1"><span class="val" id="spv"></span></label>
+  </div>
+  <svg id="spsvg" viewBox="0 0 720 300" role="img" aria-label="Dois grupos com a mesma média"></svg>
+  <div class="tablewrap"><table id="sptab"></table></div>
+  <div class="key">
+    s = √[ Σ(xᵢ − x̄)² ÷ (n − 1) ] &nbsp;·&nbsp; Quanto maior o desvio-padrão, mais dispersos estão os dados à volta da média. Amplitude = máx − mín. Amplitude interquartil = Q3 − Q1.
+  </div>
+</section>
+
+<section id="correlacao">
+  <h2>6. Dados com duas variáveis: correlação e reta de regressão</h2>
+  <p>Cada ponto é um indivíduo com dois valores (X, Y). O <b>coeficiente de correlação r</b> varia entre −1 e 1 e mede a força da relação linear. Muda o valor-alvo de r.</p>
+  <div class="controls">
+    <label>r pretendido: <input id="rr" type="range" min="-1" max="1" step="0.05" value="0.8"><span class="val" id="rrv"></span></label>
+  </div>
+  <svg id="corsvg" viewBox="0 0 720 330" role="img" aria-label="Diagrama de dispersão"></svg>
+  <p id="cortxt" style="margin-bottom:0"></p>
+  <div class="key">Correlação forte <b>não significa</b> que X cause Y. Dois fenómenos podem variar juntos sem que um seja a causa do outro.</div>
+</section>
+
+<section id="treino">
+  <h2>7. Treino</h2>
+  <p id="tq" style="font-size:1.05rem"></p>
+  <p id="tdata" style="font-size:1.15rem;font-weight:700;font-variant-numeric:tabular-nums"></p>
+  <div class="row">
+    <input id="tans" type="text" inputmode="decimal" placeholder="resposta" autocomplete="off">
+    <button id="tchk">Verificar</button>
+    <button id="tnxt" class="secondary">Outro exercício</button>
+    <span class="small" id="tscore"></span>
+  </div>
+  <div id="tfb"></div>
+</section>
+
+</main>
+<footer>Material de apoio · Matemática · Ensino Profissional</footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const fmt = (x, d = 2) => (x === null || x === undefined || !isFinite(x)) ? '—' : (Math.round(x * 10 ** d) / 10 ** d).toString().replace('.', ',');
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const rnd = a => a[Math.floor(Math.random() * a.length)];
+
+/* ---------- utilitários de estatística ---------- */
+function parse(txt) {
+  return txt.split(/[\s;]+/).map(s => s.trim()).filter(Boolean)
+    .map(s => parseFloat(s.replace(',', '.'))).filter(Number.isFinite);
+}
+function med(a) {
+  const n = a.length; if (!n) return null;
+  return n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2;
+}
+function stats(arr) {
+  const a = [...arr].sort((x, y) => x - y), n = a.length;
+  if (!n) return null;
+  const sum = a.reduce((p, c) => p + c, 0), mean = sum / n;
+  const ss = a.reduce((p, c) => p + (c - mean) ** 2, 0);
+  const cnt = new Map(); a.forEach(v => cnt.set(v, (cnt.get(v) || 0) + 1));
+  const mx = Math.max(...cnt.values());
+  const modes = mx === 1 ? [] : [...cnt].filter(([v, c]) => c === mx).map(([v]) => v);
+  const q1 = med(a.slice(0, Math.floor(n / 2))), q3 = med(a.slice(Math.ceil(n / 2)));
+  return { a, n, sum, mean, ss, median: med(a), modes, mx, q1, q3,
+    min: a[0], max: a[n - 1], range: a[n - 1] - a[0],
+    s2: n > 1 ? ss / (n - 1) : null, s: n > 1 ? Math.sqrt(ss / (n - 1)) : null, sigma: Math.sqrt(ss / n) };
+}
+function niceStep(r) {
+  const p = 10 ** Math.floor(Math.log10(r)), f = r / p;
+  return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p;
+}
+function axis(min, max, x0, x1, y) {
+  const ink = css('--ink');
+  const st = niceStep((max - min) / 8);
+  let s = `<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${ink}" stroke-width="1.5"/>`;
+  for (let i = Math.ceil(min / st - 1e-9); i * st <= max + 1e-9; i++) {
+    const v = i * st, x = x0 + (v - min) / (max - min) * (x1 - x0);
+    s += `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + 5}" stroke="${ink}"/><text x="${x}" y="${y + 19}" text-anchor="middle" font-size="12" fill="${ink}">${fmt(v, 2)}</text>`;
+  }
+  return s;
+}
+function dots(a, X, y, col, maxH) {
+  const c = new Map(); a.forEach(v => c.set(v, (c.get(v) || 0) + 1));
+  const mxs = Math.max(...c.values()), dy = Math.min(13, maxH / mxs), r = Math.min(5.5, dy / 2);
+  const seen = new Map(); let s = '';
+  a.forEach(v => {
+    const k = seen.get(v) || 0; seen.set(v, k + 1);
+    s += `<circle cx="${X(v)}" cy="${y - 8 - k * dy}" r="${r}" fill="${col}" fill-opacity=".8"/>`;
+  });
+  return s;
+}
+function box(st, X, yc, h, col) {
+  const ink = css('--ink');
+  let s = `<line x1="${X(st.min)}" x2="${X(st.q1)}" y1="${yc}" y2="${yc}" stroke="${ink}" stroke-width="2"/>`;
+  s += `<line x1="${X(st.q3)}" x2="${X(st.max)}" y1="${yc}" y2="${yc}" stroke="${ink}" stroke-width="2"/>`;
+  [st.min, st.max].forEach(v => s += `<line x1="${X(v)}" x2="${X(v)}" y1="${yc - h / 4}" y2="${yc + h / 4}" stroke="${ink}" stroke-width="2"/>`);
+  s += `<rect x="${X(st.q1)}" y="${yc - h / 2}" width="${Math.max(X(st.q3) - X(st.q1), 1)}" height="${h}" fill="${col}" fill-opacity=".25" stroke="${col}" stroke-width="2"/>`;
+  s += `<line x1="${X(st.median)}" x2="${X(st.median)}" y1="${yc - h / 2}" y2="${yc + h / 2}" stroke="${col}" stroke-width="4"/>`;
+  return s;
+}
+function bounds(min, max) {
+  const r = Math.max(max - min, 1);
+  return [Math.floor(min - 0.06 * r), Math.ceil(max + 0.06 * r)];
+}
+
+/* ---------- 1. Conceitos: mini-teste ---------- */
+const exs = [
+  ['A cor dos olhos dos alunos da turma', 'q'], ['O número de irmãos de cada aluno', 'd'],
+  ['A altura de cada aluno, em cm', 'c'], ['O curso frequentado por cada aluno', 'q'],
+  ['O número de golos marcados em cada jogo', 'd'], ['O tempo, em minutos, que cada aluno demora a chegar à escola', 'c'],
+  ['A marca de telemóvel de cada aluno', 'q'], ['A massa de cada aluno, em kg', 'c'],
+  ['O número de telemóveis existentes em cada casa', 'd'], ['A temperatura máxima registada em cada dia', 'c'],
+  ['A nacionalidade de cada aluno', 'q'], ['O número de livros lidos por cada aluno este ano', 'd']
+];
+const why = {
+  q: 'É <b>qualitativa</b>: a resposta não é um número, é uma categoria.',
+  d: 'É <b>quantitativa discreta</b>: resulta de uma contagem e só toma valores isolados (0, 1, 2, …).',
+  c: 'É <b>quantitativa contínua</b>: resulta de uma medição e pode tomar qualquer valor num intervalo.'
+};
+let cq, cRight = 0, cTotal = 0, cDone = false;
+function newClassify() {
+  cq = rnd(exs); cDone = false;
+  $('#cq').textContent = cq[0]; $('#cfb').innerHTML = '';
+}
+document.querySelectorAll('#conceitos button[data-t]').forEach(b => b.addEventListener('click', () => {
+  const ok = b.dataset.t === cq[1];
+  if (!cDone) { cTotal++; if (ok) cRight++; cDone = true; }
+  $('#cscore').textContent = `Certas: ${cRight}/${cTotal}`;
+  $('#cfb').innerHTML = (ok ? '<span class="ok">✔ Certo!</span> ' : '<span class="no">✘ Não é essa.</span> ') + why[cq[1]];
+}));
+$('#cnext').addEventListener('click', newClassify);
+
+/* ---------- 2. Dados e frequências ---------- */
+const presets = [
+  { d: '8 9 10 11 11 12 12 12 13 13 13 13 14 14 14 15 15 16 17 18', rep: 'v', h: 2 },
+  { d: '0 1 1 1 2 2 0 1 3 1 2 1 0 1 2 1 1 4 2 1 0 2 1 1 3', rep: 'v', h: 1 },
+  { d: '158 162 165 167 168 170 171 172 172 173 174 175 175 176 178 179 180 181 183 185 186 188 168 174', rep: 'c', h: 5 },
+  { d: '', rep: 'v', h: 5 }
+];
+function applyPreset() {
+  const p = presets[+$('#preset').value];
+  if (+$('#preset').value !== 3) $('#data').value = p.d;
+  $('#rep').value = p.rep; $('#h').value = p.h;
+  refreshData();
+}
+function barChart(items, hist, xTitle) {
+  const W = 720, H = 270, ml = 48, mr = 16, mt = 22, mb = 56, ink = css('--ink'), line = css('--line'), blue = css('--blue');
+  const maxF = Math.max(...items.map(i => i.f));
+  const yStep = Math.max(1, niceStep(maxF / 5)), yMax = Math.ceil(maxF / yStep) * yStep;
+  const pw = W - ml - mr, ph = H - mt - mb, bw = pw / items.length;
+  let s = '';
+  for (let v = 0; v <= yMax + 1e-9; v += yStep) {
+    const y = mt + ph - v / yMax * ph;
+    s += `<line x1="${ml}" x2="${W - mr}" y1="${y}" y2="${y}" stroke="${line}"/><text x="${ml - 6}" y="${y + 4}" text-anchor="end" font-size="12" fill="${ink}">${fmt(v, 0)}</text>`;
+  }
+  const gap = hist ? 0.5 : bw * 0.12, skip = Math.ceil(items.length / 14);
+  items.forEach((it, i) => {
+    const h = it.f / yMax * ph, x = ml + i * bw + gap, y = mt + ph - h;
+    s += `<rect x="${x}" y="${y}" width="${Math.max(bw - 2 * gap, 1)}" height="${h}" fill="${blue}" fill-opacity="${hist ? .55 : .75}" stroke="${blue}"/>`;
+    if (bw > 14) s += `<text x="${x + (bw - 2 * gap) / 2}" y="${y - 4}" text-anchor="middle" font-size="11" fill="${ink}">${it.f}</text>`;
+    if (i % skip === 0) s += `<text x="${x + (bw - 2 * gap) / 2}" y="${mt + ph + 16}" text-anchor="middle" font-size="11" fill="${ink}">${it.label}</text>`;
+  });
+  s += `<line x1="${ml}" x2="${W - mr}" y1="${mt + ph}" y2="${mt + ph}" stroke="${ink}" stroke-width="1.5"/>`;
+  s += `<text x="${ml + pw / 2}" y="${H - 8}" text-anchor="middle" font-size="12" fill="${ink}">${xTitle}</text>`;
+  s += `<text x="${ml}" y="12" font-size="12" fill="${ink}">fᵢ</text>`;
+  return s;
+}
+function renderFreq() {
+  const arr = parse($('#data').value), st = stats(arr);
+  $('#ncount').textContent = arr.length ? `n = ${arr.length} valores` : 'Escreve números separados por espaços';
+  $('#hwrap').style.display = $('#rep').value === 'c' ? 'flex' : 'none';
+  $('#hv').textContent = $('#h').value;
+  if (!st) { $('#freqtab').innerHTML = ''; $('#freqsvg').innerHTML = ''; return; }
+  const n = st.n; let rows = [], head;
+  if ($('#rep').value === 'v') {
+    const cnt = new Map(); st.a.forEach(v => cnt.set(v, (cnt.get(v) || 0) + 1));
+    let acc = 0;
+    [...cnt].forEach(([v, f]) => { acc += f; rows.push({ label: fmt(v, 2), f, F: acc }); });
+    head = '<th>xᵢ</th>';
+  } else {
+    const h = +$('#h').value; let a = Math.floor(st.min / h) * h, acc = 0;
+    while (a <= st.max) {
+      const f = st.a.filter(v => v >= a && v < a + h).length; acc += f;
+      rows.push({ label: `[${fmt(a, 2)}, ${fmt(a + h, 2)}[`, mark: a + h / 2, f, F: acc }); a += h;
+    }
+    head = '<th>Classe</th><th>Marca</th>';
+  }
+  $('#freqsvg').innerHTML = barChart(rows, $('#rep').value === 'c', $('#rep').value === 'c' ? 'Classes' : 'Valores (xᵢ)');
+  let html = `<thead><tr>${head}<th>fᵢ</th><th>frᵢ</th><th>frᵢ (%)</th><th>Fᵢ</th></tr></thead><tbody>`;
+  rows.forEach(r => html += `<tr><td>${r.label}</td>${r.mark !== undefined ? `<td>${fmt(r.mark, 2)}</td>` : ''}<td>${r.f}</td><td>${fmt(r.f / n, 3)}</td><td>${fmt(r.f / n * 100, 1)}%</td><td>${r.F}</td></tr>`);
+  html += `</tbody><tfoot><tr><td${$('#rep').value === 'c' ? ' colspan="2"' : ''}>Total</td><td>${n}</td><td>1</td><td>100%</td><td></td></tr></tfoot>`;
+  $('#freqtab').innerHTML = html;
+}
+
+/* ---------- 3. Medidas ---------- */
+function renderMeasures() {
+  const st = stats(parse($('#data').value));
+  if (!st) { $('#mcards').innerHTML = '<p>Escreve dados na secção 2.</p>'; $('#boxsvg').innerHTML = ''; $('#msteps').innerHTML = ''; return; }
+  const modeTxt = st.modes.length ? st.modes.map(v => fmt(v, 2)).join(' e ') : 'não há';
+  const list = [
+    ['Média x̄', fmt(st.mean)], ['Mediana', fmt(st.median)], ['Moda', modeTxt],
+    ['Mínimo', fmt(st.min)], ['Máximo', fmt(st.max)], ['Amplitude', fmt(st.range)],
+    ['Q1', fmt(st.q1)], ['Q3', fmt(st.q3)], ['Amp. interquartil', fmt(st.q3 - st.q1)],
+    ['Desvio-padrão s', fmt(st.s)], ['Variância s²', fmt(st.s2)]
+  ];
+  $('#mcards').innerHTML = list.map(([k, v]) => `<div class="m"><b>${v}</b><span>${k}</span></div>`).join('');
+
+  const [lo, hi] = bounds(st.min, st.max), X = v => 40 + (v - lo) / (hi - lo) * 640;
+  const blue = css('--blue'), orange = css('--orange');
+  let s = box(st, X, 50, 44, blue);
+  s += `<line x1="${X(st.mean)}" x2="${X(st.mean)}" y1="20" y2="205" stroke="${orange}" stroke-width="2.5" stroke-dasharray="6 4"/>`;
+  s += `<text x="${X(st.mean)}" y="14" text-anchor="middle" font-size="12" fill="${orange}">x̄ = ${fmt(st.mean)}</text>`;
+  s += dots(st.a, X, 205, blue, 100) + axis(lo, hi, 40, 680, 205);
+  $('#boxsvg').innerHTML = s;
+
+  const n = st.n, a = st.a.map(v => fmt(v, 2)).join(' ; ');
+  const medTxt = n % 2
+    ? `n = ${n} é ímpar: a mediana é o valor central, na posição (n+1)/2 = ${(n + 1) / 2}. Mediana = ${fmt(st.median)}.`
+    : `n = ${n} é par: a mediana é a média dos dois valores centrais (posições ${n / 2} e ${n / 2 + 1}): (${fmt(st.a[n / 2 - 1], 2)} + ${fmt(st.a[n / 2], 2)}) ÷ 2 = ${fmt(st.median)}.`;
+  const lower = st.a.slice(0, Math.floor(n / 2)).map(v => fmt(v, 2)).join(' ; '), upper = st.a.slice(Math.ceil(n / 2)).map(v => fmt(v, 2)).join(' ; ');
+  const steps = [
+    ['Dados ordenados', `${a}`],
+    ['Média', `x̄ = soma ÷ n = ${fmt(st.sum, 2)} ÷ ${n} = <b>${fmt(st.mean)}</b>`],
+    ['Mediana', medTxt],
+    ['Moda', st.modes.length ? `É o valor com maior frequência (aparece ${st.mx} vezes): <b>${modeTxt}</b>.` : 'Todos os valores aparecem o mesmo número de vezes, por isso não há moda.'],
+    ['Amplitude', `máx − mín = ${fmt(st.max, 2)} − ${fmt(st.min, 2)} = <b>${fmt(st.range)}</b>`],
+    ['Quartis e amplitude interquartil', `Metade inferior: ${lower || '—'} → Q1 = <b>${fmt(st.q1)}</b><br>Metade superior: ${upper || '—'} → Q3 = <b>${fmt(st.q3)}</b><br>Amplitude interquartil = Q3 − Q1 = <b>${fmt(st.q3 - st.q1)}</b>`],
+    ['Variância e desvio-padrão', `Soma dos quadrados dos desvios: Σ(xᵢ − x̄)² = ${fmt(st.ss, 3)}<br>s² = ${fmt(st.ss, 3)} ÷ (n − 1) = <b>${fmt(st.s2, 3)}</b><br>s = √s² = <b>${fmt(st.s, 3)}</b><br><span class="small">(Se os dados forem toda a população, divide-se por n e obtém-se σ = ${fmt(st.sigma, 3)}.)</span>`]
+  ];
+  $('#msteps').innerHTML = steps.map(([t, h]) => `<details><summary>${t}</summary><p>${h}</p></details>`).join('');
+}
+function refreshData() { renderFreq(); renderMeasures(); }
+$('#preset').addEventListener('change', applyPreset);
+$('#data').addEventListener('input', () => { $('#preset').value = '3'; refreshData(); });
+$('#rep').addEventListener('change', renderFreq);
+$('#h').addEventListener('input', renderFreq);
+
+/* ---------- 4. Média vs mediana ---------- */
+const baseAges = [12, 13, 13, 14, 15, 15, 15, 16, 17, 18];
+function renderOutlier() {
+  const v = +$('#ov').value; $('#ovv').textContent = v;
+  const a1 = stats(baseAges), a2 = stats([...baseAges, v]);
+  const X = x => 30 + x / 85 * 650, blue = css('--blue'), orange = css('--orange'), ink = css('--ink');
+  const plot = (st, y, title) => {
+    let s = `<text x="30" y="${y - 78}" font-size="13" font-weight="700" fill="${ink}">${title}</text>`;
+    s += dots(st.a, X, y, blue, 50);
+    s += `<line x1="${X(st.mean)}" x2="${X(st.mean)}" y1="${y - 70}" y2="${y}" stroke="${orange}" stroke-width="3" stroke-dasharray="5 3"/>`;
+    s += `<line x1="${X(st.median)}" x2="${X(st.median)}" y1="${y - 70}" y2="${y}" stroke="${blue}" stroke-width="3"/>`;
+    return s + axis(0, 85, 30, 680, y);
+  };
+  $('#outsvg').innerHTML = plot(a1, 120, 'Sem o valor acrescentado') + plot(a2, 255, `Com o valor acrescentado (${v})`);
+  $('#outtab').innerHTML = `<tr><th>Medida</th><th>Sem</th><th>Com</th><th>Variação</th></tr>` +
+    [['Média', a1.mean, a2.mean], ['Mediana', a1.median, a2.median], ['Desvio-padrão s', a1.s, a2.s]]
+      .map(([k, x, y]) => `<tr><td>${k}</td><td>${fmt(x)}</td><td>${fmt(y)}</td><td>${y - x >= 0 ? '+' : ''}${fmt(y - x)}</td></tr>`).join('');
+  $('#outtxt').innerHTML = `A média mudou ${fmt(Math.abs(a2.mean - a1.mean))}, a mediana mudou ${fmt(Math.abs(a2.median - a1.median))}. ` +
+    (v > 30 ? '<b>Um valor muito afastado puxa a média, mas quase não mexe na mediana.</b> Por isso, quando há valores extremos, a mediana representa melhor o "valor típico".' : 'Aumenta o valor acrescentado para ver o efeito de um valor extremo.');
+}
+$('#ov').addEventListener('input', renderOutlier);
+
+/* ---------- 5. Dispersão ---------- */
+const grpA = [9, 10, 10, 11, 10, 10, 9, 11, 10, 10];
+const devB = [-6, 6, -3, 3, 0, 0, -5, 5, -2, 2];
+function renderSpread() {
+  const f = +$('#sp').value; $('#spv').textContent = fmt(f, 1);
+  const B = devB.map(d => Math.round((10 + f * d) * 100) / 100);
+  const sA = stats(grpA), sB = stats(B);
+  const X = x => 30 + (x + 2) / 24 * 650, blue = css('--blue'), orange = css('--orange'), ink = css('--ink');
+  const plot = (st, y, col, title) => {
+    let s = `<text x="30" y="${y - 78}" font-size="13" font-weight="700" fill="${ink}">${title}</text>`;
+    s += dots(st.a, X, y, col, 55);
+    s += `<line x1="${X(st.mean)}" x2="${X(st.mean)}" y1="${y - 70}" y2="${y}" stroke="${ink}" stroke-width="2" stroke-dasharray="5 3"/>`;
+    return s + axis(-2, 22, 30, 680, y);
+  };
+  $('#spsvg').innerHTML = plot(sA, 120, blue, 'Grupo A') + plot(sB, 255, orange, 'Grupo B');
+  $('#sptab').innerHTML = `<tr><th></th><th>Média</th><th>Amplitude</th><th>Q3 − Q1</th><th>Desvio-padrão s</th></tr>` +
+    [['Grupo A', sA], ['Grupo B', sB]].map(([k, s]) => `<tr><td>${k}</td><td>${fmt(s.mean)}</td><td>${fmt(s.range)}</td><td>${fmt(s.q3 - s.q1)}</td><td>${fmt(s.s)}</td></tr>`).join('');
+}
+$('#sp').addEventListener('input', renderSpread);
+
+/* ---------- 6. Correlação ---------- */
+function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const rng = mulberry(7);
+function gauss() { let u = 0; while (!u) u = rng(); const v = rng(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+function standardize(a) { const m = a.reduce((p, c) => p + c, 0) / a.length, s = Math.sqrt(a.reduce((p, c) => p + (c - m) ** 2, 0) / a.length); return a.map(v => (v - m) / s); }
+const NP = 30; let zx = [], ze = [];
+for (let i = 0; i < NP; i++) { zx.push(gauss()); ze.push(gauss()); }
+zx = standardize(zx);
+{ const m = ze.reduce((p, c) => p + c, 0) / NP; ze = ze.map(v => v - m);
+  const dot = ze.reduce((p, c, i) => p + c * zx[i], 0) / NP; ze = standardize(ze.map((v, i) => v - dot * zx[i])); }
+function renderCor() {
+  const r0 = +$('#rr').value; $('#rrv').textContent = fmt(r0, 2);
+  const cl = v => Math.max(0.5, Math.min(19.5, v));
+  const xs = zx.map(z => cl(10 + 2.4 * z)), ys = zx.map((z, i) => cl(10 + 2.4 * (r0 * z + Math.sqrt(1 - r0 * r0) * ze[i])));
+  const mx = xs.reduce((p, c) => p + c, 0) / NP, my = ys.reduce((p, c) => p + c, 0) / NP;
+  let sxx = 0, syy = 0, sxy = 0;
+  xs.forEach((x, i) => { sxx += (x - mx) ** 2; syy += (ys[i] - my) ** 2; sxy += (x - mx) * (ys[i] - my); });
+  const r = sxy / Math.sqrt(sxx * syy), a = sxy / sxx, b = my - a * mx;
+  const ink = css('--ink'), blue = css('--blue'), orange = css('--orange'), line = css('--line');
+  const PX = x => 50 + x / 20 * 650, PY = y => 295 - y / 20 * 270;
+  let s = '';
+  for (let v = 0; v <= 20; v += 5) {
+    s += `<line x1="50" x2="700" y1="${PY(v)}" y2="${PY(v)}" stroke="${line}"/><text x="42" y="${PY(v) + 4}" text-anchor="end" font-size="12" fill="${ink}">${v}</text>`;
+    s += `<text x="${PX(v)}" y="313" text-anchor="middle" font-size="12" fill="${ink}">${v}</text>`;
+  }
+  s += `<line x1="50" x2="700" y1="295" y2="295" stroke="${ink}" stroke-width="1.5"/><line x1="50" x2="50" y1="25" y2="295" stroke="${ink}" stroke-width="1.5"/>`;
+  s += `<text x="705" y="313" font-size="13" font-weight="700" fill="${ink}">X</text><text x="40" y="18" font-size="13" font-weight="700" fill="${ink}">Y</text>`;
+  const x1 = Math.min(...xs), x2 = Math.max(...xs);
+  s += `<line x1="${PX(x1)}" y1="${PY(a * x1 + b)}" x2="${PX(x2)}" y2="${PY(a * x2 + b)}" stroke="${orange}" stroke-width="3"/>`;
+  xs.forEach((x, i) => s += `<circle cx="${PX(x)}" cy="${PY(ys[i])}" r="5" fill="${blue}" fill-opacity=".75"/>`);
+  $('#corsvg').innerHTML = s;
+  const ar = Math.abs(r);
+  const forca = ar >= .9 ? 'muito forte' : ar >= .7 ? 'forte' : ar >= .4 ? 'moderada' : ar >= .2 ? 'fraca' : 'praticamente nula';
+  const sentido = ar < .2 ? '' : r > 0 ? ' positiva (quando X aumenta, Y tende a aumentar)' : ' negativa (quando X aumenta, Y tende a diminuir)';
+  $('#cortxt').innerHTML = `r = <b>${fmt(r, 2)}</b> → correlação <b>${forca}</b>${sentido}.<br>Reta de regressão (laranja): <b>y = ${fmt(a, 2)}x ${b < 0 ? '−' : '+'} ${fmt(Math.abs(b), 2)}</b>`;
+}
+$('#rr').addEventListener('input', renderCor);
+
+/* ---------- 7. Treino ---------- */
+let tr, tRight = 0, tTotal = 0, tDone = false;
+function newTrain() {
+  let t = rnd(['mean', 'median', 'mode', 'range', 'iqr']), arr, st;
+  const top = t === 'mode' ? 9 : 20;
+  for (let k = 0; k < 300; k++) {
+    const n = 7 + Math.floor(Math.random() * 4);
+    arr = Array.from({ length: n }, () => 1 + Math.floor(Math.random() * top));
+    st = stats(arr);
+    if (t !== 'mode' || st.modes.length === 1) break;
+  }
+  if (t === 'mode' && st.modes.length !== 1) { t = 'mean'; }
+  tr = { t, arr, st }; tDone = false;
+  const q = { mean: 'Calcula a <b>média</b> (arredonda às décimas).', median: 'Calcula a <b>mediana</b>.',
+    mode: 'Indica a <b>moda</b>.', range: 'Calcula a <b>amplitude</b>.', iqr: 'Calcula a <b>amplitude interquartil</b> (Q3 − Q1).' };
+  $('#tq').innerHTML = q[t]; $('#tdata').textContent = arr.join(' ; ');
+  $('#tans').value = ''; $('#tfb').innerHTML = '';
+}
+function checkTrain() {
+  const v = parseFloat($('#tans').value.replace(',', '.'));
+  if (isNaN(v)) { $('#tfb').innerHTML = 'Escreve um número.'; return; }
+  const { t, st } = tr, n = st.n;
+  const ans = { mean: st.mean, median: st.median, mode: st.modes[0], range: st.range, iqr: st.q3 - st.q1 }[t];
+  const ok = Math.abs(v - ans) < 0.06;
+  if (!tDone) { tTotal++; if (ok) tRight++; tDone = true; }
+  $('#tscore').textContent = `Certas: ${tRight}/${tTotal}`;
+  const sorted = st.a.join(' ; ');
+  const ex = {
+    mean: `Soma = ${st.sum}; n = ${n}. Média = ${st.sum} ÷ ${n} = <b>${fmt(st.mean)}</b>.`,
+    median: `Ordenados: ${sorted}. ` + (n % 2 ? `n é ímpar, mediana = valor da posição ${(n + 1) / 2} = <b>${fmt(st.median)}</b>.` : `n é par, mediana = (${st.a[n / 2 - 1]} + ${st.a[n / 2]}) ÷ 2 = <b>${fmt(st.median)}</b>.`),
+    mode: `O valor que mais se repete (${st.mx} vezes) é <b>${st.modes[0]}</b>.`,
+    range: `Amplitude = máx − mín = ${st.max} − ${st.min} = <b>${st.range}</b>.`,
+    iqr: `Ordenados: ${sorted}. Q1 = ${fmt(st.q1)} (mediana da metade inferior) e Q3 = ${fmt(st.q3)} (mediana da metade superior). Q3 − Q1 = <b>${fmt(st.q3 - st.q1)}</b>.`
+  }[t];
+  $('#tfb').innerHTML = (ok ? '<span class="ok">✔ Certo!</span> ' : '<span class="no">✘ Ainda não.</span> ') + ex;
+}
+$('#tchk').addEventListener('click', checkTrain);
+$('#tnxt').addEventListener('click', newTrain);
+$('#tans').addEventListener('keydown', e => { if (e.key === 'Enter') checkTrain(); });
+
+function renderAll() { refreshData(); renderOutlier(); renderSpread(); renderCor(); }
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', renderAll);
+newClassify(); applyPreset(); renderOutlier(); renderSpread(); renderCor(); newTrain();
+</script>
+</body>
+</html>
